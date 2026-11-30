@@ -1,0 +1,4 @@
+function normalPDF(x,m,s){return Math.exp(-0.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));}
+const ctx=document.getElementById("cltChart");const xs=[];const d1=[];const d2=[];for(let x=-4;x<=4;x+=0.1){xs.push(x.toFixed(1));d1.push(normalPDF(x,0,1));d2.push(normalPDF(x,0,0.5));}new Chart(ctx,{type:'line',data:{labels:xs,datasets:[{label:'N(0,1)',data:d1,borderColor:'blue'},{label:'More concentrated distribution',data:d2,borderColor:'red'}]},options:{animation:false}});
+function update(){const p=Number(prior.value),se=Number(sens.value),sp=Number(spec.value);const posterior=(se*p)/(se*p+(1-sp)*(1-p));bayesResult.innerHTML=`<div class="metric">Prior = ${(100*p).toFixed(2)}%</div><div class="metric">Posterior after positive test = ${(100*posterior).toFixed(2)}%</div><p>Bayes theorem: posterior=(likelihood×prior)/evidence.</p>`;}
+prior.oninput=update;sens.oninput=update;spec.oninput=update;update();
